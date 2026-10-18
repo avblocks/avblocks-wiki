@@ -57,9 +57,11 @@
   <body>
     <nav class="top-nav">
   <div class="top-nav-links">
+    <a href="https://wiki-plus.avblocks.com" target="_blank" rel="noopener">Modern C++ Wiki</a>
+    <a href="https://wiki-py.avblocks.com" target="_blank" rel="noopener">Python Wiki</a>
     <a href="https://wiki-net.avblocks.com" target="_blank" rel="noopener">.NET Wiki</a>
-    <a href="https://blog.avblocks.com" target="_blank" rel="noopener">Blog</a>
     <a href="https://github.com/avblocks" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://blog.avblocks.com" target="_blank" rel="noopener">Blog</a>
     <a href="https://avblocks.com" target="_blank" rel="noopener">avblocks.com</a>
   </div>
 </nav>
@@ -280,6 +282,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../transcoder-as-encoder/avc-h264-index/">AVC / H.264 Video Encoding</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><div class="visually-hidden">Toggle navigation of AVC / H.264 Video Encoding</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../transcoder-as-encoder/avc-h264-encoder-run/">AVC / H.264 Annex B Encoder (Run)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../transcoder-as-encoder/avc-h264-encoder/">AVC / H.264 Annex B Encoder (Push)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../transcoder-as-encoder/avc-h264-encoder-pull/">AVC / H.264 Encoder (Pull)</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../transcoder-as-encoder/vp9-index/">VP9 Video Encoding</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><div class="visually-hidden">Toggle navigation of VP9 Video Encoding</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
@@ -299,6 +302,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../transcoder-as-encoder/mp3-index/">MP3 Audio Encoding</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><div class="visually-hidden">Toggle navigation of MP3 Audio Encoding</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../transcoder-as-encoder/mp3-encoder-run/">MP3 Encoder (Run)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../transcoder-as-encoder/mp3-encoder/">MP3 Encoder (Push)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../transcoder-as-encoder/mp3-encoder-pull/">MP3 Encoder (Pull)</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../transcoder-as-encoder/opus-index/">Opus Audio Encoding</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><div class="visually-hidden">Toggle navigation of Opus Audio Encoding</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
@@ -374,6 +378,7 @@
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../">Transcoder as Muxer</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><div class="visually-hidden">Toggle navigation of Transcoder as Muxer</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">MP4 Muxing</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><div class="visually-hidden">Toggle navigation of MP4 Muxing</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../mux-audio-video-mp4/">Mux Audio and Video Into MP4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mux-audio-video-mp4-fast-start/">Mux Audio and Video Into MP4 With Fast Start</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../webm-index/">WebM Muxing</a><input class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><div class="visually-hidden">Toggle navigation of WebM Muxing</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
@@ -507,9 +512,10 @@
           <section id="mp4-muxing">
 <h1>MP4 Muxing<a class="headerlink" href="#mp4-muxing" title="Link to this heading">¶</a></h1>
 <p>MP4 is an ISO Base Media File Format container commonly used for H.264/AVC, H.265/HEVC, AAC, and other compressed streams. Muxing combines already encoded audio and video streams into a single playable MP4 file with synchronized timing and container metadata.</p>
-<p>This sample shows how to mux AAC audio and H.264 video into an MP4 file with <a class="reference external" href="https://doc.avblocks.com/core/latest/classprimo_1_1avblocks_1_1_transcoder.html#a31cbef423193a454b2634083cfb9b5cb">Transcoder::run</a>.</p>
+<p>These samples show how to mux AAC audio and H.264 video into an MP4 file with <a class="reference external" href="https://doc.avblocks.com/core/latest/classprimo_1_1avblocks_1_1_transcoder.html#a31cbef423193a454b2634083cfb9b5cb">Transcoder::run</a>, optionally with fast start (progressive download).</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="../mux-audio-video-mp4/"><span class="std std-doc">Mux Audio and Video Into MP4</span></a> - Mux AAC audio and H.264 video into an MP4 file with <a class="reference external" href="https://doc.avblocks.com/core/latest/classprimo_1_1avblocks_1_1_transcoder.html#a31cbef423193a454b2634083cfb9b5cb">Transcoder::run</a>.</p></li>
+<li><p><a class="reference internal" href="../mux-audio-video-mp4-fast-start/"><span class="std std-doc">Mux Audio and Video Into MP4 With Fast Start</span></a> - Mux AAC audio and H.264 video into an MP4 file, or remux an existing MP4 file, with the MP4 <code class="docutils literal notranslate"><span class="pre">FastStart</span></code> muxer parameter set so the file can play while downloading.</p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
